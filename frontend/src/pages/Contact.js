@@ -10,6 +10,7 @@ import { Phone, MapPin, Clock, Instagram, Facebook, Navigation } from 'lucide-re
 import { useToast } from '../hooks/use-toast';
 import { Toaster } from '../components/ui/sonner';
 import { toast } from 'sonner';
+import { apiService } from '../utils/apiService';
 
 const Contact = () => {
   const { t } = useLanguage();
