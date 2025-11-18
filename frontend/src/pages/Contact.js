@@ -123,9 +123,10 @@ const Contact = () => {
                     </div>
                     <Button
                       type="submit"
-                      className="w-full bg-primary-salon hover:bg-primary-salon/90 text-white font-semibold py-6 rounded-xl text-lg"
+                      disabled={isSubmitting}
+                      className="w-full bg-primary-salon hover:bg-primary-salon/90 text-white font-semibold py-6 rounded-xl text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {t('contact.send')}
+                      {isSubmitting ? 'Enviando...' : t('contact.send')}
                     </Button>
                   </form>
                 </CardContent>
