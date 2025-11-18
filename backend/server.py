@@ -274,6 +274,65 @@ async def delete_status_check(status_id: str):
         )
 
 
+@api_router.post(
+    "/contact",
+    response_model=ContactMessageResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Contact"]
+)
+async def create_contact_message(input_data: ContactMessageCreate):
+    """Create a new contact message with optimized database operation"""
+    try:
+        # Validate input
+        if not input_data.name.strip():
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Name cannot be empty"
+            )
+        
+        if not input_data.email.strip():
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email cannot be empty"
+            )
+        
+        if not input_data.message.strip():
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Message cannot be empty"
+            )
+        
+        contact_obj = ContactMessage(
+            name=input_data.name.strip(),
+            email=input_data.email.strip(),
+            message=input_data.message.strip()
+        )
+        
+        # Convert to dict and serialize datetime
+        doc = contact_obj.model_dump()
+        doc['timestamp'] = doc['timestamp'].isoformat()
+        
+        # Insert into database
+        await db.contact_messages.insert_one(doc)
+        
+        logger.info(f"Contact message received from: {contact_obj.name} ({contact_obj.email})")
+        
+        return ContactMessageResponse(
+            success=True,
+            data=contact_obj,
+            message="Contact message received successfully"
+        )
+    
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error creating contact message: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to save contact message: {str(e)}"
+        )
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
