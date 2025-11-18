@@ -94,6 +94,27 @@ class StatusCheckListResponse(BaseModel):
     count: int
     message: str = "Status checks retrieved successfully"
 
+# Contact Form Models
+class ContactMessage(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str = Field(..., min_length=1, max_length=100)
+    email: str = Field(..., min_length=1, max_length=200)
+    message: str = Field(..., min_length=1, max_length=1000)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class ContactMessageCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100, description="Contact name")
+    email: str = Field(..., min_length=1, max_length=200, description="Contact email")
+    message: str = Field(..., min_length=1, max_length=1000, description="Contact message")
+
+
+class ContactMessageResponse(BaseModel):
+    success: bool
+    data: ContactMessage
+    message: str = "Contact message received successfully"
 
 # Health check endpoint
 @app.get("/health", tags=["Health"])
