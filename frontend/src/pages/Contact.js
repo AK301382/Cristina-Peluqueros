@@ -25,10 +25,20 @@ const Contact = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast.success('¡Mensaje enviado! Te contactaremos pronto.');
-    setFormData({ name: '', email: '', message: '' });
+    setIsSubmitting(true);
+    
+    try {
+      // Simulate API call delay
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      toast.success('¡Mensaje enviado! Te contactaremos pronto.');
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      toast.error('Error al enviar el mensaje. Inténtalo de nuevo.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e) => {
