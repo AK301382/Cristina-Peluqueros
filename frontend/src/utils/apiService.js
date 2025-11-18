@@ -121,6 +121,20 @@ export const apiService = {
     }
   },
 
+  // Contact messages
+  async createContactMessage(name, email, message) {
+    try {
+      const response = await apiClient.post('/api/contact', {
+        name,
+        email,
+        message
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Failed to send contact message:', error);
+      throw error;
+    }
+  },
   // Generic GET request
   async get(endpoint, config = {}) {
     try {
