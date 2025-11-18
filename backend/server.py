@@ -44,6 +44,11 @@ async def lifespan(app: FastAPI):
         await db.status_checks.create_index("timestamp")
         await db.status_checks.create_index("client_name")
         
+        # Contact messages indexes
+        await db.contact_messages.create_index("id", unique=True)
+        await db.contact_messages.create_index("timestamp")
+        await db.contact_messages.create_index("email")
+        
         logger.info("✅ Database connected successfully with optimized settings")
     except Exception as e:
         logger.error(f"❌ Database connection error: {e}")
